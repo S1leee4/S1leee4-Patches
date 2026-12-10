@@ -6,7 +6,7 @@ import android.content.SharedPreferences;
 import java.util.ArrayList;
 import java.util.List;
 
-/** A feature shows in Quwi's Patches only when its patch was applied, which makes its marker below return true. */
+/** A feature shows in S1leee4's Patches only when its patch was applied, which makes its marker below return true. */
 public final class Features {
     public static final String LIMIT_TOASTS = "limit_toasts";
     public static final String SHORT_TIME_CONTROLS = "short_time_controls";
@@ -32,6 +32,10 @@ public final class Features {
     public static final String GREAT_MOVES = "great_moves";
     public static final String DISCORD = "discord";
     public static final String LOGS = "logs";
+    public static final String CUSTOM_TITLES = "custom_titles";
+    public static final String BLINDFOLD = "blindfold";
+    public static final String KEEP_SCREEN_ON = "keep_screen_on";
+    public static final String COORDINATES = "coordinates";
 
     public static final String PAGE_HOME = "home";
     public static final String PAGE_TABS = "tabs";
@@ -83,6 +87,18 @@ public final class Features {
     }
 
     private static final Feature[] ALL = {
+        new Feature(CUSTOM_TITLES, "Look", "glyph_membership_tier_diamond", "Custom titles",
+            "Show a custom title badge (GM, IM, WGM, etc.) next to your username.",
+            null, Features::customTitlesPatched),
+        new Feature(BLINDFOLD, "Board", "glyph_board_simple_brush", "Blindfold mode",
+            "Hides all pieces on the board while keeping squares, coordinates, highlights and moves active.",
+            null, Features::blindfoldPatched),
+        new Feature(KEEP_SCREEN_ON, "Games", "glyph_board_simple_badge_clock", "Keep screen on",
+            "Prevents the screen from dimming or turning off during active games and reviews.",
+            null, Features::keepScreenOnPatched),
+        new Feature(COORDINATES, "Board", "glyph_board_simple_brush", "All-square coordinates",
+            "Shows subtle a1-h8 notation on every square of the board.",
+            null, Features::coordinatesPatched),
         new Feature(ARCADE, "Board", "glyph_element_spark_trio", "Arcade animations",
             "As on the chess.com website.",
             PAGE_ARCADE, Features::arcadePatched),
@@ -185,6 +201,10 @@ public final class Features {
     public static boolean discordPatched() { return false; }
     public static boolean crashPatched() { return false; }
     public static boolean logsPatched() { return false; }
+    public static boolean customTitlesPatched() { return false; }
+    public static boolean blindfoldPatched() { return false; }
+    public static boolean keepScreenOnPatched() { return false; }
+    public static boolean coordinatesPatched() { return false; }
 
     public static List<Feature> patched() {
         List<Feature> list = new ArrayList<>();
@@ -194,7 +214,8 @@ public final class Features {
 
     public static boolean isEnabled(String id) {
         SharedPreferences preferences = preferences();
-        return preferences == null || preferences.getBoolean(id, true);
+        boolean def = !COORDINATES.equals(id) && !BLINDFOLD.equals(id);
+        return preferences == null ? def : preferences.getBoolean(id, def);
     }
 
     public static void setEnabled(String id, boolean enabled) {

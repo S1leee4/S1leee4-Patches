@@ -10,7 +10,7 @@ import org.w3c.dom.Element
 private const val ANDROID_NAMESPACE = "http://schemas.android.com/apk/res/android"
 
 internal val settingsResourcePatch = patch(
-    description = "Adds the Quwi's Patches screen, its title and its More tab icon to the app.",
+    description = "Adds the S1leee4's Patches screen, its title and its More tab icon to the app.",
 ) {
     execute {
         document("res/values/strings.xml").use { document ->
