@@ -202,7 +202,11 @@ val arrowsPatch = bytecodePatch(
             } else {
                 allButtonCalls.lastOrNull() ?: -1
             }
-                    if (last < 0) throw PatchException("The bottom bar's buttons were not found in $type")
+                    if (type.contains("BotGameActivityContentKt")) {
+                val calls = instructions.filterIsInstance<ReferenceInstruction>().mapNotNull { (it.reference as? MethodReference)?.toString() }.filter { it.contains("chess") || it.contains("Bottom") || it.contains("Button") }
+                throw PatchException("BOT_BAR_DUMP: " + calls.joinToString(" | "))
+            }
+            if (last < 0) throw PatchException("The botton bar's buttons were not found in $type")
                     // The bar's end: the trace check every way through the bar reaches last (some jump
                     // there from their own last button). Our buttons go in before each way in.
                     val end = (last + 1 until instructions.size).firstOrNull { index ->
