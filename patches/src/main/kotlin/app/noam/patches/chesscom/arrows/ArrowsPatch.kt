@@ -194,7 +194,7 @@ val arrowsPatch = bytecodePatch(
 
                     val allButtonCalls = instructions.withIndex().filter { (_, instruction) ->
                 val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                reference != null && reference.definingClass == buttonDefiningClass && reference.name == buttonName &&
+                reference != null && reference.definingClass == button.definingClass && reference.name == button.name &&
                     reference.parameterTypes.joinToString("") == expected
             }.map { it.index }
             val last = if (type.contains("BotGameActivityContentKt") && allButtonCalls.size >= 4) {
