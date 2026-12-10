@@ -1,5 +1,3 @@
-rootProject.name = "noams-morphe-patches"
-
 pluginManagement {
     repositories {
         mavenLocal()
@@ -12,7 +10,6 @@ pluginManagement {
                 username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR")
                 password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN")
             }
-        }
         }
         maven { url = uri("https://jitpack.io") }
     }
