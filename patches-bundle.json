@@ -1,7 +1,14 @@
 {
-  "created_at": "2026-12-07T23:52:39",
-  "description": "S1leee4's Patches 1.17.0: chess.com 4.10.33 is a normal supported version now. Unlimited Game Review's coach explains the moves in local reviews there, and a winning move is no longer called missed when the best line was a mate it already avoided.",
-  "download_url": "https://github.com/S1leee4/S1leee4-Patches/releases/download/v1.17.0/patches-1.17.0.mpp",
+  "created_at": "2026-12-10T21:58:19",
+  "description": "S1leee4's Patches 1.17.0",
+  "download_url": "https://github.com",
   "signature_download_url": "",
-  "version": "1.17.0"
+  "version": "v1.17.0"
+}
+{
+  "created_at": "patches-1.17.0.mpp",
+  "description": "S1leee4's Patches 1.17.0",
+  "download_url": "https://github.com",
+  "signature_download_url": "",
+  "version": ""
 }
