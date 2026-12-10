@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  packages: read
   contents: write
   id-token: write
   attestations: write
