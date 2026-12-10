@@ -192,11 +192,16 @@ val arrowsPatch = bytecodePatch(
                     val composer = "p${types.indexOf(COMPOSER).takeIf { it >= 0 } ?: throw PatchException("No composer in $type")}"
                     if (implementation!!.registerCount - types.size < 12) throw PatchException("Too few registers in $type")
 
-                    val last = instructions.indexOfLast { instruction ->
-                        val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
-                        reference != null && reference.definingClass == button.definingClass && reference.name == button.name &&
-                            reference.parameterTypes.joinToString("") == expected
-                    }
+                    val allButtonCalls = instructions.withIndex().filter { (_, instruction) ->
+                val reference = (instruction as? ReferenceInstruction)?.reference as? MethodReference
+                reference != null && reference.definingClass == buttonDefiningClass && reference.name == buttonName &&
+                    reference.parameterTypes.joinToString("") == expected
+            }.map { it.index }
+            val last = if (type.contains("BotGameActivityContentKt") && allButtonCalls.size >= 4) {
+                allButtonCalls[3]
+            } else {
+                allButtonCalls.lastOrNull() ?: -1
+            }
                     if (last < 0) throw PatchException("The bottom bar's buttons were not found in $type")
                     // The bar's end: the trace check every way through the bar reaches last (some jump
                     // there from their own last button). Our buttons go in before each way in.
