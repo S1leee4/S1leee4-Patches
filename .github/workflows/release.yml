@@ -29,7 +29,8 @@ jobs:
 
       - name: Build
         env:
-          GHTOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+          GITHUB_ACTOR: S1leee4
+          GITHUB_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
         run: ./gradlew :patches:buildAndroid generatePatchesList
 
       - name: Publish Release
