@@ -29,12 +29,12 @@ jobs:
 
       - name: Build
         env:
-          GHTOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHTOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
         run: ./gradlew :patches:buildAndroid generatePatchesList
 
       - name: Publish Release
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
         run: |
           MPP=$(ls patches/build/libs/patches-*.mpp | head -n 1)
           FNAME=$(basename "$MPP")
