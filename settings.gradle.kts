@@ -1,3 +1,5 @@
+rootProject.name = "S1leee4-morphe-patches"
+
 pluginManagement {
     repositories {
         mavenLocal()
@@ -16,7 +18,7 @@ pluginManagement {
 }
 
 plugins {
-    id("app.morphe.patches") version "2.2.0"
+    id("app.morphe.patches") version "2.1.0"
 }
 
 settings {

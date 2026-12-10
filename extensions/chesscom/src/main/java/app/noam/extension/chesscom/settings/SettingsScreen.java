@@ -77,7 +77,7 @@ public final class SettingsScreen extends ContextWrapper {
     private static final String TITLE = "S1leee4's Patches";
     /** Where a wrong Brilliant mark is reported: the game, the move, and what chess.com says. */
     private static final String REPORT_BRILLIANT =
-        "https://github.com/S1leee4/S1leee4-Patches/issues/new"
+        "https://github.com/quwi26/S1leee4-Patches/issues/new"
             + "?title=Wrong%20Brilliant%20mark&body=Game%3A%20%0AMove%3A%20%0AWhat%20chess.com%20says%3A%20%0A";
     private static final int TEXT = 0xFFFFFFFF;
     private static final int TEXT_SECONDARY = 0xFFB4B2B0;
@@ -1150,7 +1150,7 @@ public final class SettingsScreen extends ContextWrapper {
                 + "a rating worked out on this phone. Download some now? You can also skip this."));
             list.addView(header("Offline puzzles"));
             list.addView(offlinePuzzles(), cardParams());
-            list.addView(caption("You can download more or delete them any time in More → Quwi's "
+            list.addView(caption("You can download more or delete them any time in More → S1leee4 "
                 + "Patches → Lichess Puzzles."));
         }
         boolean last = welcomeStep == steps.size() - 1;

@@ -1,8 +1,8 @@
 /*
  * Copyright 2026 PrathxmOp
- * https://github.com/PrathxmOp/Prathxm-Patches
+ * https://github.com/PrathxmOp/S1leee4-Patches
  *
- * Ported into Noam's chess.com patches (GPL-3.0).
+ * Ported into S1leee4 chess.com patches (GPL-3.0).
  */
 
 package app.noam.extension.chesscom.gamereview;
@@ -58,7 +58,7 @@ final class LocalAnalysisFlow {
                             // collect(collector, continuation) is a suspend function: run the
                             // review on a worker thread, suspend the caller and resume it when
                             // the review has finished (see FlowBridge).
-                            return FlowBridge.collect(types, args[0], args[1], "noam-stockfish-review",
+                            return FlowBridge.collect(types, args[0], args[1], "S1leee4-stockfish-review",
                                 emitter -> runCollect(types, pgn, link, emitter));
                         }
                         if (method.getName().equals("toString")) {

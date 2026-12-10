@@ -1,6 +1,6 @@
 /*
  * The online-game activity list below is from PrathxmOp's isLiveMatch() fair-play gate.
- * https://github.com/PrathxmOp/Prathxm-Patches (GPL-3.0)
+ * https://github.com/PrathxmOp/S1leee4-Patches (GPL-3.0)
  */
 
 package app.noam.extension.chesscom.gamereview;

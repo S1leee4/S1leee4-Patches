@@ -1,10 +1,10 @@
 /*
  * Copyright 2026 PrathxmOp
- * https://github.com/PrathxmOp/Prathxm-Patches
+ * https://github.com/PrathxmOp/S1leee4-Patches
  *
- * Derived from / ported from https://github.com/VenusIsJaded/Prathxm-Patches (GPL-3.0)
+ * Derived from / ported from https://github.com/VenusIsJaded/S1leee4-Patches (GPL-3.0)
  *
- * Ported into Noam's chess.com patches (GPL-3.0).
+ * Ported into S1leee4 chess.com patches (GPL-3.0).
  */
 
 package app.noam.extension.chesscom.gamereview;

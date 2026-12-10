@@ -4,7 +4,7 @@
   "patches": [
     {
       "name": "AMOLED black",
-      "description": "Pure black backgrounds instead of chess.com's dark grey, in the newer and the older screens. Switch it in S1leee4's Patches (then restart the app).",
+      "description": "Pure black backgrounds instead of chess.com's dark grey, in the newer and the older screens. Switch it in Quwi's Patches (then restart the app).",
       "default": true,
       "category": null,
       "dependencies": [
@@ -61,7 +61,7 @@
     },
     {
       "name": "Accent color",
-      "description": "Your own colour in place of chess.com's green, chosen in S1leee4's Patches → Accent color: buttons, highlights, icons and text of the app.",
+      "description": "Your own colour in place of chess.com's green, chosen in Quwi's Patches → Accent color: buttons, highlights, icons and text of the app.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -118,7 +118,7 @@
     },
     {
       "name": "App logs",
-      "description": "Keeps the app's recent logs on this phone and shows them in S1leee4's Patches, so a bug report can include what happened before the app restarted. The log screen does not work with root mounting.",
+      "description": "Keeps the app's recent logs on this phone and shows them in Quwi's Patches, so a bug report can include what happened before the app restarted. The log screen does not work with root mounting.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -176,7 +176,7 @@
     },
     {
       "name": "Arcade animations",
-      "description": "Adds the chess.com website's Arcade piece animations to every board: light trails, bursts when a piece is picked up, dropped or captured, a flash on check, outlined last-move squares and animated move hints. Switch it in S1leee4's Patches.",
+      "description": "Adds the chess.com website's Arcade piece animations to every board: light trails, bursts when a piece is picked up, dropped or captured, a flash on check, outlined last-move squares and animated move hints. Switch it in Quwi's Patches.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -351,7 +351,7 @@
     },
     {
       "name": "Board colors",
-      "description": "Choose the board's square colours: your own, or one of chess.com's colour themes, on every board of the app. In S1leee4's Patches → Board colors.",
+      "description": "Choose the board's square colours: your own, or one of chess.com's colour themes, on every board of the app. In Quwi's Patches → Board colors.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -530,7 +530,7 @@
     },
     {
       "name": "Customize bottom bar",
-      "description": "Choose the tabs between Home and More (Puzzles, Learn, Watch, Bots, Train) and their order, in S1leee4's Patches → Bottom bar.",
+      "description": "Choose the tabs between Home and More (Puzzles, Learn, Watch, Bots, Train) and their order, in Quwi's Patches → Bottom bar.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -587,7 +587,7 @@
     },
     {
       "name": "Discord Rich Presence",
-      "description": "Shows what you are doing on chess.com in Discord, from this phone alone: a game, a review or a puzzle, and how long you have been on. The account is connected once in Discord's own browser page, so no password and no computer are involved. Discord shows the activity under this bundle's Discord application name and keeps the status picked in the settings while the phone is connected. Runs by default and can be switched off in S1leee4's Patches. Connecting a Discord account does not work with root mounting.",
+      "description": "Shows what you are doing on chess.com in Discord, from this phone alone: a game, a review or a puzzle, and how long you have been on. The account is connected once in Discord's own browser page, so no password and no computer are involved. Discord shows the activity under this bundle's Discord application name and keeps the status picked in the settings while the phone is connected. Runs by default and can be switched off in Quwi's Patches. Connecting a Discord account does not work with root mounting.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -1103,7 +1103,7 @@
     },
     {
       "name": "No rating prompts",
-      "description": "The app doesn't ask you to rate it on Google Play. Switch it in S1leee4's Patches.",
+      "description": "The app doesn't ask you to rate it on Google Play. Switch it in Quwi's Patches.",
       "default": true,
       "category": null,
       "dependencies": [
@@ -1159,8 +1159,8 @@
       "options": []
     },
     {
-      "name": "S1leee4's Patches settings",
-      "description": "Adds the S1leee4's Patches row at the top of the More tab, where the other patches of this bundle are switched on and off. Patches you did not select do not show up there. On a root mount the screen opens in a dialog.",
+      "name": "Quwi's Patches settings",
+      "description": "Adds the Quwi's Patches row at the top of the More tab, where the other patches of this bundle are switched on and off. Patches you did not select do not show up there. On a root mount the screen opens in a dialog.",
       "default": true,
       "category": null,
       "dependencies": [

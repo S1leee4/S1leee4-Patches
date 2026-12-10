@@ -1,8 +1,8 @@
 /*
  * Copyright 2026 PrathxmOp
- * https://github.com/PrathxmOp/Prathxm-Patches
+ * https://github.com/PrathxmOp/S1leee4-Patches
  *
- * Ported into Noam's chess.com patches (GPL-3.0).
+ * Ported into S1leee4 chess.com patches (GPL-3.0).
  */
 
 package app.noam.patches.chesscom.misc.clone
@@ -14,12 +14,12 @@ import app.morphe.patcher.patch.stringOption
 import app.noam.patches.chesscom.shared.Constants
 import org.w3c.dom.Element
 
-private const val DEFAULT_SUFFIX = "quwi"
+private const val DEFAULT_SUFFIX = "S1leee4"
 
 private val SUFFIX_PATTERN = Regex("[A-Za-z][A-Za-z0-9_]*")
 
 /**
- * Accepts "quwi", ".quwi" or the full "com.chess.quwi" and returns the last package segment.
+ * Accepts "S1leee4", ".S1leee4" or the full "com.chess.S1leee4" and returns the last package segment.
  * An empty value falls back to the default suffix.
  */
 private fun normalizeSuffix(raw: String?): String {

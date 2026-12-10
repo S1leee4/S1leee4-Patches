@@ -1,8 +1,8 @@
 /*
  * Copyright 2026 PrathxmOp
- * https://github.com/PrathxmOp/Prathxm-Patches
+ * https://github.com/PrathxmOp/S1leee4-Patches
  *
- * Ported into Noam's chess.com patches (GPL-3.0).
+ * Ported into S1leee4 chess.com patches (GPL-3.0).
  */
 
 package app.noam.extension.chesscom.coach;

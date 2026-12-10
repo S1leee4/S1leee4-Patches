@@ -1,7 +1,7 @@
 /*
  * Generated data, do not edit: Lichess chess-openings (https://github.com/lichess-org/chess-openings),
  * CC0, 3815 named openings. Ported from PrathxmOp's OpeningBookData
- * (https://github.com/PrathxmOp/Prathxm-Patches, GPL-3.0); the script that generated it was not published.
+ * (https://github.com/PrathxmOp/S1leee4-Patches, GPL-3.0); the script that generated it was not published.
  */
 
 package app.noam.extension.chesscom.gamereview;

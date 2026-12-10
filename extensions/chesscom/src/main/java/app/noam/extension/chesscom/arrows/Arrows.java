@@ -1,5 +1,7 @@
 package app.noam.extension.chesscom.arrows;
 
+import app.noam.extension.chesscom.board.Coordinates;
+
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
@@ -95,7 +97,7 @@ public final class Arrows {
 
     /** The marks layers carry Stockfish's arrows and eval bar too. */
     private static boolean layersWanted() {
-        return enabled() || Analysis.enabled();
+        return enabled() || Analysis.enabled() || Coordinates.enabled();
     }
 
     /** The newer (v2) board, once built: its piece view gets the marks layers. */

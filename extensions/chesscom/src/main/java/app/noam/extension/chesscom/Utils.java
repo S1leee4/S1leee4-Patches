@@ -1,5 +1,8 @@
 package app.noam.extension.chesscom;
 
+import app.noam.extension.chesscom.misc.KeepScreenOn;
+import app.noam.extension.chesscom.titles.CustomTitlesExtension;
+
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
@@ -41,6 +44,7 @@ public final class Utils {
         CrashHandler.install(app);
         AppLog.install(app);
         DiscordPresence.install(app);
+        CustomTitlesExtension.init();
     }
 
     public static Context context() {
@@ -167,6 +171,7 @@ public final class Utils {
             }
             try {
                 Recolor.onActivityCreated(activity);
+                KeepScreenOn.apply(activity);
             } catch (Throwable throwable) {
                 logError("Recolouring failed", throwable);
             }

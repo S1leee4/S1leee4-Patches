@@ -1,14 +1,14 @@
-<h1 align="center">S1leee4's Patches</h1>
+<h1 align="center">S1leee4 Chess Patches</h1>
 
 <p align="center">
-  A fork of <a href="https://github.com/ImNoammm/Noams-Morphe-Patches">Noam's Morphe Patches</a> for chess.com only,<br>
+  A fork of <a href="https://github.com/ImNoammm/S1leee4-Morphe-Patches">S1leee4 Morphe Patches</a> for chess.com only,<br>
   with Game Review on your own computer, Great/Brilliant marks, and Discord Rich Presence.
 </p>
 
 <p align="center">
-  <a href="https://github.com/S1leee4/S1leee4-Patches/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/S1leee4/S1leee4-Patches?label=release"></a>
-  <a href="https://github.com/S1leee4/S1leee4-Patches/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/S1leee4/S1leee4-Patches/total"></a>
-  <a href="https://github.com/S1leee4/S1leee4-Patches/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/S1leee4/S1leee4-Patches"></a>
+  <a href="https://github.com/quwi26/S1leee4-Patches/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/quwi26/S1leee4-Patches?label=release"></a>
+  <a href="https://github.com/quwi26/S1leee4-Patches/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/quwi26/S1leee4-Patches/total"></a>
+  <a href="https://github.com/quwi26/S1leee4-Patches/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/quwi26/S1leee4-Patches"></a>
 </p>
 
 <p align="center">
@@ -21,11 +21,11 @@
 ## Install
 
 1. Add this source to [Morphe](https://morphe.software) Manager once -
-   [Add to Morphe](https://morphe.software/add-source?github=S1leee4/S1leee4-Patches) - or paste the URL into
+   [Add to Morphe](https://morphe.software/add-source?github=quwi26/S1leee4-Patches) - or paste the URL into
    **Sources**:
 
    ```
-   https://raw.githubusercontent.com/S1leee4/S1leee4-Patches/main/patches-bundle.json
+   https://raw.githubusercontent.com/quwi26/S1leee4-Patches/main/patches-bundle.json
    ```
 
 2. Patch chess.com **4.10.33**, **4.10.31**, **4.10.29**, **4.10.28** or **4.10.27**. **Unlimited Game Review** and its
@@ -67,7 +67,7 @@ Six patches, all for chess.com:
   5M nodes a move) and thread count, and a benchmark in the settings.
 
 - **Arrows in reviews** - Arrows and Clear in Game Review's own bottom bar and on the Analysis boards, so arrows
-  and marked squares can be drawn while analysing a game. Noam's **Arrows in games** stays separate.
+  and marked squares can be drawn while analysing a game. S1leee4 **Arrows in games** stays separate.
 
 - **Global Crash Handler** - if the app crashes, a screen of its own shows what went wrong, with the details
   ready to copy into a report. Turn it off for chess.com's usual crash dialog.
@@ -76,15 +76,15 @@ Six patches, all for chess.com:
   or just browsing, plus how long you have been on. The account is connected once on Discord's own page
   in the browser, so no password is typed into chess.com and no computer is involved. Discord shows the
   activity under this bundle's own Discord application name, not chess.com, and while the phone is
-  connected the status picked in the settings stays on every device. Switch it off under S1leee4's Patches.
+  connected the status picked in the settings stays on every device. Switch it off under S1leee4 Patches.
 
 > **The two add-ons** work only with **Unlimited Game Review from this bundle**: select it too. Two Unlimited
-> Game Review patches, one from this bundle and one from Noam's or hyzor's, cannot be applied to the same app -
+> Game Review patches, one from this bundle and one from S1leee4 or hyzor's, cannot be applied to the same app -
 > they hook the same methods and share the same extension, so the second one fails.
 
 The patches for other apps (Block Blast, Gboard, Geocaching) are **not** in this bundle.
 
-The rest of the patches are Noam's work, kept here and brought up to chess.com 4.10.33, 4.10.31, 4.10.29,
+The rest of the patches are S1leee4 work, kept here and brought up to chess.com 4.10.33, 4.10.31, 4.10.29,
 4.10.28 and 4.10.27 by this fork:
 
 - arrows in games
@@ -97,7 +97,7 @@ The rest of the patches are Noam's work, kept here and brought up to chess.com 4
 - every bot unlocked
 - no daily Play Coach limit, Premium content, no ads or rating prompts
 
-All of it is switched on and off under **More → S1leee4's Patches**.
+All of it is switched on and off under **More → S1leee4 Patches**.
 
 ## Fair play
 
@@ -137,7 +137,7 @@ If the account already has a password, the usual **Forgot password?** email work
 
 ## Discord Rich Presence
 
-**More → S1leee4's Patches → Discord Rich Presence → Connect Discord** opens Discord's own page in the browser.
+**More → S1leee4 Patches → Discord Rich Presence → Connect Discord** opens Discord's own page in the browser.
 After **Authorize**, the app comes back connected and friends see what you are doing on your profile:
 
 - the screen you are on - a game, a review, a puzzle, a lesson or just browsing - and how long you have been on;
@@ -165,7 +165,7 @@ server: auth ok
 ```
 
 Patch your app with **Unlimited Game Review** and **Game Review on your computer** from this bundle, then in the app:
-**More → S1leee4's Patches → Game Review on your computer**, and fill in
+**More → S1leee4 Patches → Game Review on your computer**, and fill in
 
 - **Computer address** - `192.168.1.10:7892` (the computer's address on the same Wi-Fi), or press **Find on the network** and let the app fill it in;
 - **Token** - the one sf-bridge prints when it starts (`token.txt` next to it);
@@ -194,16 +194,16 @@ phone talks to your computer on that network only.
 
 ## Credits
 
-Most patches are [Noam's](https://github.com/ImNoammm/Noams-Morphe-Patches) (GPL-3.0), which itself builds on
-PrathxmOp's work. Without Noam's Morphe Patches this project would not exist: the patch tree and extension
+Most patches are [S1leee4](https://github.com/ImNoammm/S1leee4-Morphe-Patches) (GPL-3.0), which itself builds on
+PrathxmOp's work. Without S1leee4 Morphe Patches this project would not exist: the patch tree and extension
 started as his work, and this fork adds the features listed above, including the computer reviewer, Arrows
 in reviews, Discord Rich Presence and the chess.com 4.10.33, 4.10.31, 4.10.29, 4.10.28 and 4.10.27
 updates. The chess.com 4.10.27 support follows
 [hyzor's port](https://github.com/hyzor/hyzor-morphe-patches) (GPL-3.0) of the same patches. The crash screen
-is [PrathxmOp's crash handler](https://github.com/PrathxmOp/Prathxm-Patches) (GPL-3.0), renamed so Morphe sees
+is [PrathxmOp's crash handler](https://github.com/PrathxmOp/S1leee4-Patches) (GPL-3.0), renamed so Morphe sees
 it as the same patch when both bundles are added. Discord Rich Presence follows the OAuth2 and gateway recipe of
 [ArchiveTune](https://github.com/rukamori/ArchiveTune) (GPL-3.0), rewritten for this extension. If you want the
-patches for other apps too, use Noam's own source.
+patches for other apps too, use S1leee4 own source.
 
 ## Building
 

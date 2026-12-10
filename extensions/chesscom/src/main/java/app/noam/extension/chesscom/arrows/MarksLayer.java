@@ -12,6 +12,7 @@ import java.util.Locale;
 
 import app.noam.extension.chesscom.board.Board;
 import app.noam.extension.chesscom.board.BoardViews;
+import app.noam.extension.chesscom.board.Coordinates;
 
 /**
  * A board's marked squares (under the pieces) or arrows (over the resting pieces), in the
@@ -75,6 +76,7 @@ final class MarksLayer extends View {
         }
         boolean flip = BoardViews.flip(board);
         if (!arrows) {
+            if (Coordinates.enabled()) drawAllCoordinates(canvas, size, flip);
             paint.setColor(Arrows.SQUARE_COLOR);
             for (int square : marks.squares) {
                 float left = Board.left(square, flip, size), top = Board.top(square, flip, size);

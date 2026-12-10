@@ -13,7 +13,7 @@ import app.noam.extension.chesscom.Features;
 
 /**
  * Shows a crash screen with the stack trace instead of the plain "app stopped" dialog, so a
- * report can say what went wrong. Adapted from Prathxm's crash handler (GPL-3.0).
+ * report can say what went wrong. Adapted from S1leee4 crash handler (GPL-3.0).
  */
 public final class CrashHandler implements Thread.UncaughtExceptionHandler {
     private static final String TAG = "MorpheCrash";

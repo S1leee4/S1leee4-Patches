@@ -41,7 +41,7 @@ jobs:
           FNAME=$(basename "$MPP")
           VER=$(echo "$FNAME" | sed -E "s/patches-(.+)\.mpp/\1/")
           TAG="v${VER}"
-          printf '{\n  "created_at": "%s",\n  "description": "S1leee4'\''s Patches %s",\n  "download_url": "https://github.com",\n  "signature_download_url": "",\n  "version": "%s"\n}\n' "$(date -u +%Y-%m-%dT%H:%M:%S)" "$VER" "$TAG" "$FNAME" "$VER" > patches-bundle.json
+          printf '{\n  "created_at": "%s",\n  "description": "S1leee4'\''s Patches %s",\n  "download_url": "https://github.com/S1eee4/S1leee4-Patches/releases/download/%s/%s",\n  "signature_download_url": "",\n  "version": "%s"\n}\n' "$(date -u +%Y-%m-%dT%H:%M:%S)" "$VER" "$TAG" "$FNAME" "$VER" > patches-bundle.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@https://github.com"
           git add patches-bundle.json

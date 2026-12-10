@@ -23,7 +23,7 @@ internal val settingsResourcePatch = patch(
                 resources.appendChild(
                     document.createElement("string").apply {
                         setAttribute("name", "morphe_settings_title")
-                        textContent = "Quwi\\'s Patches"
+                        textContent = "S1leee4\\'s Patches"
                     },
                 )
             }

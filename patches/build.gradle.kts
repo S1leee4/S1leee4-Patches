@@ -1,13 +1,13 @@
-group = "app.noam"
+group = "app.S1leee4"
 
 patches {
     about {
         name = "S1leee4's Patches"
-        description = "A fork of Noam's Morphe Patches for chess.com: Game Review on the Stockfish of your own computer, plus Great (!) and Brilliant (!!) moves."
-        source = "git@github.com:S1leee4/S1leee4-Patches.git"
+        description = "A fork of S1leee4 S1leee4's Patches for chess.com: Game Review on the Stockfish of your own computer, plus Great (!) and Brilliant (!!) moves."
+        source = "git@github.com:quwi26/S1leee4-Patches.git"
         author = "ImNoammm, quwi26"
         contact = "na"
-        website = "https://github.com/S1leee4/S1leee4-Patches"
+        website = "https://github.com/quwi26/S1leee4-Patches"
         license = "GNU General Public License v3.0"
     }
 }
