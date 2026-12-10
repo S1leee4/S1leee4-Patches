@@ -48,7 +48,7 @@ jobs:
           git commit -m "chore(release): $TAG [skip ci]" || true
           git push origin main
           gh release delete "$TAG" --yes 2>/dev/null || true
-          gh release create "$TAG" "$MPP" --title "$TAG" --notes "S1leee4's Patches $VER"
+          gh release create "$TAG" "$MPP" patches-bundle.json --title "$TAG" --notes "S1leee4's Patches $VER"
 
       - name: Attest
         uses: actions/attest-build-provenance@v2
