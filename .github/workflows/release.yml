@@ -35,15 +35,15 @@ jobs:
 
       - name: Publish Release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          MPP=$(ls patches/build/libs/patches-[0-9]*.mpp | head -n 1)
+          MPP=$(ls patches/build/libs/patches-*.mpp | grep -v "javadoc" | grep -v "sources" | head -n 1)
           FNAME=$(basename "$MPP")
           VER=$(echo "$FNAME" | sed -E "s/patches-(.+)\.mpp/\1/")
           TAG="v${VER}"
-          python3 -c "import json, datetime; d={'created_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S'), 'description': 'S1leee4's Patches ' + '$VER', 'download_url': 'https://' + 'github.com/S1leee4/S1leee4-Patches/releases/download/' + '$TAG/$FNAME', 'signature_download_url': '', 'version': '$VER'}; open('patches-bundle.json', 'w').write(json.dumps(d, indent=2) + chr(10))"
+          printf '{\n  "created_at": "%s",\n  "description": "S1leee4'\''s Patches %s",\n  "download_url": "https://github.com",\n  "signature_download_url": "",\n  "version": "%s"\n}\n' "$(date -u +%Y-%m-%dT%H:%M:%S)" "$VER" "$TAG" "$FNAME" "$VER" > patches-bundle.json
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
           git add patches-bundle.json
           git commit -m "chore(release): $TAG [skip ci]" || true
           git push origin main
