@@ -1,8 +1,5 @@
 {
   "name": "s1leee4-patches",
   "private": true,
-  "repository": {
-    "type": "git",
-    "url": "https://github.com{OWNER}/S1leee4-Patches.git"
-  }
+  "repository": "S1leee4/S1leee4-Patches"
 }
