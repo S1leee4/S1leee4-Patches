@@ -35,13 +35,13 @@ jobs:
 
       - name: Publish Release
         env:
-          GH_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          MPP=$(ls patches/build/libs/patches-*.mpp | head -n 1)
+          MPP=$(ls patches/build/libs/patches-[0-9]*.mpp | head -n 1)
           FNAME=$(basename "$MPP")
           VER=$(echo "$FNAME" | sed -E "s/patches-(.+)\.mpp/\1/")
           TAG="v${VER}"
-          python3 -c "import json, datetime; d={'created_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S'), 'description': 'S1leee4's Patches ' + '$VER', 'download_url': 'https://' + 'github.com/S1leee4/S1leee4-Patches/releases/download/' + '$TAG/$FNAME', 'signature_download_url': '', 'version': '$VER'}; open('patches-bundle.json', 'w').write(json.dumps(d, indent=2) + '\n')"
+          python3 -c "import json, datetime; d={'created_at': datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%S'), 'description': 'S1leee4's Patches ' + '$VER', 'download_url': 'https://' + 'github.com/S1leee4/S1leee4-Patches/releases/download/' + '$TAG/$FNAME', 'signature_download_url': '', 'version': '$VER'}; open('patches-bundle.json', 'w').write(json.dumps(d, indent=2) + chr(10))"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add patches-bundle.json
@@ -54,4 +54,4 @@ jobs:
         uses: actions/attest-build-provenance@v2
         with:
           subject-name: S1leee4's Patches
-          subject-path: patches/build/libs/patches-*.mpp
+          subject-path: patches/build/libs/patches-[0-9]*.mpp
