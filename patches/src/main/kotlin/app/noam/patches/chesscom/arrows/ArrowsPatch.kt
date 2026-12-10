@@ -217,7 +217,11 @@ val arrowsPatch = bytecodePatch(
                     entries.firstOrNull { it.value.opcode !in JUMPS }?.let {
                         throw PatchException("A conditional branch reaches the end of the bottom bar in $type")
                     }
-                    val ways = entries.map { it.index }.toMutableList()
+                    val ways = if (type.contains("BotGameActivityContentKt")) {
+                mutableListOf(last + 1)
+            } else {
+                entries.map { it.index }.toMutableList()
+            }
                     if (instructions[end - 1].opcode !in JUMPS + Opcode.RETURN_OBJECT + Opcode.RETURN_VOID + Opcode.THROW) ways += end
                     if (ways.isEmpty()) throw PatchException("No way into the end of the bottom bar in $type")
                     ways.sortedDescending().forEach { way -> addInstructionsWithLabels(
