@@ -2,26 +2,22 @@ package app.noam.patches.chesscom.board
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.patch.classDefByOrNull
-import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.noam.patches.chesscom.arcade.ANIMATED_PIECE_LAMBDA
 import app.noam.patches.chesscom.misc.settings.settingsPatch
 import app.noam.patches.chesscom.shared.Constants
-import app.noam.patches.chesscom.shared.boundReceiverType
 import app.noam.patches.chesscom.shared.markFeaturePatched
 import com.android.tools.smali.dexlib2.iface.Method
 
 private const val BLINDFOLD = "${Constants.EXTENSION_PACKAGE}/board/Blindfold;"
+private const val ANIMATED_PIECE = "Lcom/chess/chessboard/view/viewlayers/AnimatedPiece;"
 private const val PIECE_VIEW = "Lcom/chess/chessboard/view/viewlayers/PieceView;"
-private const val V2_PIECES_LAMBDA = "Lcom/chess/chessboard/v2/PiecesView\$dynamicRipples\$2;"
+private const val V2_PIECES_VIEW = "Lcom/chess/chessboard/v2/PiecesView;"
 
 @Suppress("unused")
-val blindfoldPatch = patch(
+val blindfoldPatch = bytecodePatch(
     name = "Blindfold mode",
-    description = "Adds a Blindfold mode toggle in S1leee4's Patches and the Quick Menu that hides all " +
-        "pieces on the board while keeping squares, coordinates and moves active.",
+    description = "Adds a Blindfold mode toggle in S1leee4's Patches that hides all pieces on the board while keeping squares, coordinates and moves active.",
 ) {
     compatibleWith(Constants.COMPATIBILITY)
 
@@ -31,33 +27,26 @@ val blindfoldPatch = patch(
         markFeaturePatched("blindfoldPatched")
 
         val targets = mutableSetOf<String>()
+        targets += ANIMATED_PIECE
 
-        // Legacy AnimatedPiece (resolved via its lambda's bound receiver type).
-        classDefByOrNull(ANIMATED_PIECE_LAMBDA)?.let { targets += it.boundReceiverType() }
-
-        // Legacy staticPieces layer inside PieceView (e.g. viewlayers/r).
-        classDefByOrNull(PIECE_VIEW)?.fields?.forEach { field ->
-            val candidate = classDefByOrNull(field.type) ?: return@forEach
+        mutableClassDefByOrNull(PIECE_VIEW)?.fields?.forEach { field ->
+            val candidate = mutableClassDefByOrNull(field.type) ?: return@forEach
             if (candidate.methods.any { it.isOnDraw() }) {
                 targets += candidate.type
             }
         }
 
-        // v2 PiecesView piece view class (array field [Lu0; on PiecesView).
-        classDefByOrNull(V2_PIECES_LAMBDA)?.let { lambda ->
-            classDefByOrNull(lambda.boundReceiverType())?.fields?.forEach { field ->
-                if (!field.type.startsWith("[L")) return@forEach
-                val elemType = field.type.substring(1)
-                val candidate = classDefByOrNull(elemType) ?: return@forEach
-                if (candidate.methods.any { it.isOnDraw() }) {
-                    targets += candidate.type
-                }
+        mutableClassDefByOrNull(V2_PIECES_VIEW)?.fields?.forEach { field ->
+            if (!field.type.startsWith("[L")) return@forEach
+            val elemType = field.type.substring(1)
+            val candidate = mutableClassDefByOrNull(elemType) ?: return@forEach
+            if (candidate.methods.any { it.isOnDraw() }) {
+                targets += candidate.type
             }
         }
 
         for (type in targets) {
-            val def = classDefByOrNull(type) ?: continue
-            val clazz = mutableClassDefBy(def)
+            val clazz = mutableClassDefByOrNull(type) ?: continue
             val onDraw = clazz.methods.firstOrNull { it.isOnDraw() } ?: continue
             onDraw.addInstructionsWithLabels(
                 0,

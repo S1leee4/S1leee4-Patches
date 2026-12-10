@@ -181,4 +181,21 @@ final class MarksLayer extends View {
         path.close();
         canvas.drawPath(path, paint);
     }
+
+    private void drawAllCoordinates(Canvas canvas, float size, boolean flip) {
+        label.setTextSize(size * 0.17f);
+        float padX = size * 0.07f;
+        float padY = size * 0.06f - label.ascent();
+        for (int square = 0; square < 64; square++) {
+            int file = square % 8;
+            int rank = square / 8;
+            boolean isLight = ((file + rank) & 1) == 1;
+            label.setColor(isLight ? 0x66000000 : 0x66FFFFFF);
+            float left = Board.left(square, flip, size);
+            float top = Board.top(square, flip, size);
+            String coord = String.valueOf((char) ('a' + file)) + (char) ('1' + rank);
+            canvas.drawText(coord, left + padX, top + padY, label);
+        }
+        label.setColor(0xFFFFFFFF);
+    }
 }

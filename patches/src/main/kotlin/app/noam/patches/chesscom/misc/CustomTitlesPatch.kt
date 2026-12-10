@@ -6,7 +6,7 @@
 package app.noam.patches.chesscom.misc
 
 import app.morphe.patcher.patch.mutableClassDefBy
-import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.bytecodePatch
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
@@ -98,7 +98,7 @@ private object AppUserProfileHeaderToStringFingerprint : Fingerprint(
 )
 
 @Suppress("unused")
-val customTitlesPatch = patch(
+val customTitlesPatch = bytecodePatch(
     name = "Custom titles",
     description = "Applies custom chess titles (GM, IM, BM, etc.) and verified status from the remote " +
         "database. DM PrathxmOp to request yours.",
