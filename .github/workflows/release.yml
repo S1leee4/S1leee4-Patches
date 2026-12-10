@@ -38,25 +38,26 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid generatePatchesList
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 'lts/*'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Release
-        uses: cycjimmy/semantic-release-action@v8
-        id: release
+      - name: Publish Release
+        run: |
+          MPP=$(ls patches/build/libs/patches-*.mpp | head -n 1)
+          FNAME=$(basename "$MPP")
+          VER=$(echo "$FNAME" | sed -E "s/patches-(.+)\.mpp/\1/")
+          TAG="v${VER}"
+          python3 -c "import json, datetime; d={\"created_at\": datetime.datetime.utcnow().strftime(\"%Y-%m-%dT%H:%M:%S\"), \"description\": \"S1leee4's Patches $VER\", \"download_url\": \"https://\" + \"https://github.com\", \"signature_download_url\": \"\", \"version\": \"$VER\"}; open(\"patches-bundle.json\", \"w\").write(json.dumps(d, indent=2) + \"\\n\")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add patches-bundle.json
+          git commit -m "chore(release): $TAG [skip ci]" || true
+          git push origin main
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" "$MPP" --title "$TAG" --notes "S1leee4's Patches $VER"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Attest
-        if: steps.release.outputs.new_release_published == 'true'
         uses: actions/attest-build-provenance@v4
         with:
-          subject-name: 'Morphe Patches ${{ steps.release.outputs.new_release_git_tag }}'
+          subject-name: 'S1leee4's Patches ${{ steps.release.outputs.new_release_git_tag }}'
           subject-path: patches/build/libs/patches-*.mpp
 
       
