@@ -1,14 +1,7 @@
 {
-  "created_at": "2026-12-10T21:58:19",
+  "created_at": "2026-12-10T22:33:24",
   "description": "S1leee4's Patches 1.17.0",
-  "download_url": "https://github.com",
+  "download_url": "https://github.com/S1eee4/S1leee4-Patches/releases/download/v1.17.0/patches-1.17.0.mpp",
   "signature_download_url": "",
-  "version": "v1.17.0"
-}
-{
-  "created_at": "patches-1.17.0.mpp",
-  "description": "S1leee4's Patches 1.17.0",
-  "download_url": "https://github.com",
-  "signature_download_url": "",
-  "version": ""
+  "version": "1.17.0"
 }
